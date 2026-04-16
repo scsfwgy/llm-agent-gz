@@ -1,0 +1,81 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:18730
+ * Running on http://192.168.3.94:18730
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Apr/2026 21:33:51] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 21:33:51] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 21:33:51] "[31m[1mGET /api/token-usage/account HTTP/1.1[0m" 400 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+Address already in use
+Port 8730 is in use by another program. Either identify and stop that program, or start the server with a different port.
+ * Serving Flask app 'app'
+ * Debug mode: off
+Address already in use
+Port 8730 is in use by another program. Either identify and stop that program, or start the server with a different port.
+ * Serving Flask app 'app'
+ * Debug mode: off
+Address already in use
+Port 8730 is in use by another program. Either identify and stop that program, or start the server with a different port.
+ * Serving Flask app 'app'
+ * Debug mode: off
+Address already in use
+Port 8730 is in use by another program. Either identify and stop that program, or start the server with a different port.
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:18730
+ * Running on http://192.168.3.94:18730
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Apr/2026 22:28:46] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:29:03] "GET /api/health HTTP/1.1" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8730
+ * Running on http://192.168.3.94:8730
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Apr/2026 22:30:16] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:30:19] "[31m[1mGET /api/token-usage/account HTTP/1.1[0m" 400 -
+127.0.0.1 - - [16/Apr/2026 22:30:19] "[31m[1mGET /api/token-usage/summary HTTP/1.1[0m" 400 -
+127.0.0.1 - - [16/Apr/2026 22:30:19] "[31m[1mGET /api/token-usage/records HTTP/1.1[0m" 400 -
+127.0.0.1 - - [16/Apr/2026 22:30:57] "OPTIONS /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:30:57] "OPTIONS /api/token-usage/summary HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:30:57] "OPTIONS /api/token-usage/records HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:30:57] "[31m[1mGET /api/token-usage/account HTTP/1.1[0m" 401 -
+127.0.0.1 - - [16/Apr/2026 22:30:57] "[31m[1mGET /api/token-usage/records HTTP/1.1[0m" 401 -
+127.0.0.1 - - [16/Apr/2026 22:30:57] "[31m[1mGET /api/token-usage/summary HTTP/1.1[0m" 401 -
+127.0.0.1 - - [16/Apr/2026 22:31:00] "GET /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:00] "GET /api/token-usage/summary HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:00] "GET /api/token-usage/records HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:28] "OPTIONS /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:28] "OPTIONS /api/token-usage/summary HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:28] "OPTIONS /api/token-usage/records HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:29] "GET /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:29] "GET /api/token-usage/records HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:29] "GET /api/token-usage/summary HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:34] "OPTIONS /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:34] "OPTIONS /api/token-usage/summary HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:34] "OPTIONS /api/token-usage/records HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:34] "GET /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:35] "GET /api/token-usage/summary HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:31:35] "GET /api/token-usage/records HTTP/1.1" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8730
+ * Running on http://192.168.3.94:8730
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Apr/2026 22:32:59] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:33:05] "OPTIONS /api/token-usage/summary HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:33:05] "OPTIONS /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:33:05] "OPTIONS /api/token-usage/records HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:33:05] "GET /api/token-usage/account HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:33:06] "GET /api/token-usage/records HTTP/1.1" 200 -
+127.0.0.1 - - [16/Apr/2026 22:33:06] "GET /api/token-usage/summary HTTP/1.1" 200 -

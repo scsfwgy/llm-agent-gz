@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token 使用统计</title>
+    <link rel="stylesheet" href="css/app.css">
+    <script src="chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-text">
+                    <h1>Token 使用统计</h1>
+                </div>
+            </div>
+        </div>
+        <div class="status">
+            <div class="status-dot" id="statusDot"></div>
+            <span class="status-text" id="statusText">暂无数据</span>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="token-key-panel">
+            <div class="token-key-panel-header">
+                <div>
+                    <div class="token-key-panel-title">API Key 查询</div>
+                    <div class="token-key-panel-subtitle">此页面不读取本地配置文件，账户信息、汇总、趋势图、分析图、请求明细都只基于当前输入的 API Key 查询。</div>
+                </div>
+            </div>
+            <div class="token-key-panel-controls">
+                <input type="password" class="token-key-input" id="tokenKeyInput" placeholder="请输入 API Key 后查询" autocomplete="off">
+                <button class="token-key-btn primary" id="tokenKeySubmitBtn">查询</button>
+            </div>
+            <div class="token-key-history" id="tokenKeyHistory"></div>
+        </div>
+
+        <div class="token-account-card" id="tokenAccountCard">
+            <div class="token-account-header">
+                <div class="token-account-title">账户额度信息</div>
+                <div class="token-account-badge" id="tokenAccountBadge">额度型</div>
+            </div>
+            <div class="token-account-grid">
+                <div class="token-account-item">
+                    <div class="token-account-label">总额度</div>
+                    <div class="token-account-value" id="tokenGrantedValue">—</div>
+                    <div class="token-account-cost" id="tokenGrantedCost">—</div>
+                </div>
+                <div class="token-account-item">
+                    <div class="token-account-label">已使用</div>
+                    <div class="token-account-value" id="tokenUsedValue">—</div>
+                    <div class="token-account-cost" id="tokenUsedCost">—</div>
+                </div>
+                <div class="token-account-item">
+                    <div class="token-account-label">剩余额度</div>
+                    <div class="token-account-value" id="tokenAvailableValue">—</div>
+                    <div class="token-account-cost" id="tokenAvailableCost">—</div>
+                </div>
+                <div class="token-account-item">
+                    <div class="token-account-label">使用占比</div>
+                    <div class="token-account-value" id="tokenUsagePercent">—</div>
+                </div>
+            </div>
+            <div class="token-account-progress">
+                <div class="token-account-progress-head">
+                    <span>额度使用进度</span>
+                    <span id="tokenUsageProgressText">—</span>
+                </div>
+                <div class="token-progress-track">
+                    <div class="token-progress-fill" id="tokenUsageProgressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="token-page-subtitle token-section-note" id="pageSubtitle">暂无数据。输入 API Key 后可查询；以下【使用汇总】、【Token 使用量趋势】、【Token 使用分析】、【请求明细】均只基于当前拉取到的请求样本，并非账户全部请求。</div>
+
+        <div class="token-summary-card">
+            <div class="token-summary-header">
+                <div class="token-account-title">使用汇总</div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-card-label">总配额消耗</div>
+                    <div class="summary-card-value" id="totalQuota">—</div>
+                    <div class="summary-card-meta" id="quotaMeta">—</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-label">总请求数</div>
+                    <div class="summary-card-value" id="totalRequests">—</div>
+                    <div class="summary-card-meta" id="requestsMeta">—</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-label">Prompt Tokens</div>
+                    <div class="summary-card-value" id="promptTokens">—</div>
+                    <div class="summary-card-meta" id="promptMeta">—</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-card-label">Completion Tokens</div>
+                    <div class="summary-card-value" id="completionTokens">—</div>
+                    <div class="summary-card-meta" id="completionMeta">—</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="control-group">
+                <span class="control-label">X 轴聚合</span>
+                <select class="period-select" id="aggregationSelect">
+                    <option value="default">默认</option>
+                    <option value="1h">1 小时</option>
+                    <option value="4h">4 小时</option>
+                    <option value="6h">6 小时</option>
+                    <option value="day">1 天</option>
+                    <option value="week">1 周</option>
+                    <option value="month">1 月</option>
+                </select>
+            </div>
+            <div class="info-chips">
+                <div class="info-chip-group">
+                    <span class="info-chip-label">统计区间</span>
+                    <span class="info-chip-value" id="dateRangeChip">—</span>
+                </div>
+                <div class="info-chip-group">
+                    <span class="info-chip-label">模型数</span>
+                    <span class="info-chip-value" id="modelCountChip">—</span>
+                </div>
+                <div class="info-chip-group">
+                    <span class="info-chip-label">缓存 Tokens</span>
+                    <span class="info-chip-value" id="cacheTokensChip">—</span>
+                </div>
+                <div class="info-chip-group">
+                    <span class="info-chip-label">桶数</span>
+                    <span class="info-chip-value" id="bucketCountChip">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title-group">
+                        <div class="chart-title">Token 使用量趋势</div>
+                        <div class="chart-subtitle" id="dailyChartSubtitle">输入 API Key 后按时间聚合展示模型 token 用量与人民币金额趋势</div>
+                    </div>
+                </div>
+                <div class="chart-container" id="dailyTokenChartContainer">
+                    <div class="empty-state">暂无数据</div>
+                </div>
+            </div>
+
+            <div class="chart-card token-analysis-card">
+                <div class="chart-header">
+                    <div class="chart-title-group">
+                        <div class="chart-title">Token 使用分析</div>
+                        <div class="chart-subtitle">统计当前拉取请求样本中的模型占比及价格详情</div>
+                    </div>
+                </div>
+                <div class="token-analysis-layout">
+                    <div class="token-analysis-chart-wrap">
+                        <div class="chart-container token-analysis-chart" id="tokenAnalysisChartContainer">
+                            <div class="empty-state">暂无数据</div>
+                        </div>
+                    </div>
+                    <div class="token-analysis-details" id="tokenAnalysisDetails">
+                        <div class="transfer-empty">暂无数据</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="token-table-card">
+            <div class="token-table-toolbar">
+                <div>
+                    <div class="token-table-title">请求明细</div>
+                    <div class="chart-subtitle">每次不同模型的使用量明细</div>
+                </div>
+            </div>
+            <div class="transfer-table-wrap" id="recordsTableWrap">
+                <div class="transfer-empty">暂无数据</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/token-usage.js"></script>
+</body>
+</html>
